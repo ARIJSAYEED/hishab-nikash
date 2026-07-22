@@ -1,4 +1,5 @@
-import React, { useState } from "react";
+import axios from "axios";
+// import React, { useState } from "react";
 
 interface Spend {
   title: string;
@@ -6,13 +7,9 @@ interface Spend {
 }
 
 const Dashboard = () => {
-  const [spends, setSpends] = useState<Spend[]>([]);
-  console.log(spends);
-
   const handleInsert = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
-    console.log("the button was clicked");
     const target = e.target as typeof e.target & {
       title: { value: string };
       cost: { value: string };
@@ -21,12 +18,15 @@ const Dashboard = () => {
     const title = target.title.value;
     const cost = target.cost.value;
 
-    console.log(title, cost);
     const newSpend = {
       title: title,
       cost: cost,
     };
-    setSpends([...spends, newSpend]);
+
+    axios
+      .post("http://localhost:3000", newSpend)
+      .then((res) => console.log(res.data))
+      .catch((err) => console.log(err));
   };
 
   return (
@@ -41,13 +41,13 @@ const Dashboard = () => {
           <div className="w-full md:w-1/2">
             <div className="flex items-center justify-between mb-4">
               <h2 className="text-lg font-semibold">Recent Spends</h2>
-              <span className="badge badge-neutral badge-lg">
+              {/* <span className="badge badge-neutral badge-lg">
                 Total: ${spends.reduce((sum, s) => sum + Number(s.cost), 0)}
-              </span>
+              </span> */}
             </div>
 
             <div className="flex flex-col gap-3">
-              {spends.length === 0 && (
+              {/* {spends.length === 0 && (
                 <div className="text-center py-10 text-base-content/40 border border-dashed rounded-box">
                   No spends added yet
                 </div>
@@ -65,7 +65,7 @@ const Dashboard = () => {
                     </span>
                   </div>
                 </div>
-              ))}
+              ))} */}
             </div>
           </div>
 
